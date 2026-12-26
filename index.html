@@ -150,8 +150,8 @@ label.f{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 4px}
 const KEY = "mrcp_plan_v1";
 const START = "2027-01-04";              // بداية الخطة (٢٤ أسبوع)
 const EXAMS = [
-  {label:"MRCP Part 1 — الجلسة الأولى", date:"2027-05-26", apply:"2027-03-09", applyEnd:"2027-03-16"},
-  {label:"MRCP Part 1 — جلسة سبتمبر (المستهدفة)", date:"2027-09-29", apply:"2027-07-13", applyEnd:"2027-07-20"}
+  {label:"MRCP Part 1 — الجلسة الأولى", date:"2027-05-26", apply:"2027-03-09", applyEnd:"2027-03-16", fee:"٥٢٠ إسترليني (بريطانيا) · ٦٩٦ (المراكز الدولية)"},
+  {label:"MRCP Part 1 — جلسة سبتمبر (المستهدفة)", date:"2027-09-29", apply:"2027-07-13", applyEnd:"2027-07-20", fee:"٥٢٠ إسترليني (بريطانيا) · ٦٩٦ (المراكز الدولية)"}
 ];
 const SRC = {
   nagi:{n:"Doctor Nagi", u:"https://www.youtube.com/c/PhysiologybyDoctorNagi", t:"مصري · فسيولوجي"},
@@ -321,7 +321,8 @@ function viewPlan(){
     let line = n>=0? "باقي "+ar(n)+" يوم" : "عدّى";
     let apTxt = apn>0? "التقديم يفتح "+ar(apn)+" يوم" : (ape>=0? "التقديم مفتوح دلوقتي" : "التقديم قفل");
     exams+=`<div class="exam"><div class="l">${e.label}</div><div class="d">${line}</div>
-      <div class="l">${ar(e.date.split("-")[2])}/${ar(e.date.split("-")[1])}/${ar(e.date.split("-")[0])} · ${apTxt}</div></div>`;
+      <div class="l">${ar(e.date.split("-")[2])}/${ar(e.date.split("-")[1])}/${ar(e.date.split("-")[0])} · ${apTxt}</div>
+      <div class="l">الرسوم: ${e.fee}</div></div>`;
   });
   const days=new Date();const dd=new Date(START+"T00:00:00");
   const apNow=daysBetween(now,new Date("2027-03-09T00:00:00"));
@@ -540,7 +541,7 @@ function viewSrc(){
       <h2>الامتحان الرسمي</h2>
       <div class="small">مواعيد MRCP Part 1 ومواعيد التقديم بتتأكد من موقع Federation of Royal Colleges:</div>
       <a class="src" href="https://www.thefederation.uk/" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px">thefederation.uk ↗</a>
-      <div class="note">التواريخ المكتوبة في التطبيق: ٢٦ مايو ٢٠٢٧ (تقديم ٩–١٦ مارس) و٢٩ سبتمبر ٢٠٢٧ (تقديم ١٣–٢٠ يوليو). راجعها على الموقع قبل ما تدفع أي رسوم.</div>
+      <div class="note">التواريخ المكتوبة في التطبيق: ٢٦ مايو ٢٠٢٧ (تقديم ٩–١٦ مارس) و٢٩ سبتمبر ٢٠٢٧ (تقديم ١٣–٢٠ يوليو). اتأكدت من موقع الاتحاد في ٢٦ ديسمبر ٢٠٢٦. راجعها على الموقع قبل ما تدفع أي رسوم.</div>
     </div>`;
 }
 
