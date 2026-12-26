@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>خطة المرخص — مذاكرة ٢٤ أسبوع</title>
+<style>
+:root{
+  --bg:#f5f7f7; --card:#ffffff; --ink:#12211f; --muted:#68787a; --line:#e2e8e7;
+  --accent:#0f766e; --accent-soft:#e6f2f0; --warn:#b45309; --ok:#15803d; --bad:#b91c1c;
+  --shadow:0 1px 2px rgba(16,40,38,.06),0 8px 24px rgba(16,40,38,.05);
+  --r:16px;
+}
+html[data-theme="dark"]{
+  --bg:#0e1514; --card:#17201f; --ink:#e9efee; --muted:#9aadaa; --line:#253230;
+  --accent:#2dd4bf; --accent-soft:#14312d; --warn:#f59e0b; --ok:#4ade80; --bad:#f87171;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,"Cairo",system-ui,-apple-system,sans-serif;
+  font-size:16px; line-height:1.65; padding-bottom:calc(78px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 8px}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.4}
+a{color:var(--accent);text-decoration:none}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+.top{display:flex;align-items:center;gap:10px;padding:6px 2px 12px}
+.top .t{flex:1}
+.top h1{font-size:19px}
+.top .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.iconbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+.card h2{font-size:16px;margin-bottom:10px}
+.card h3{font-size:15px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.tiny{font-size:12px}
+.row{display:flex;align-items:center;gap:10px}
+.row.between{justify-content:space-between}
+.spacer{flex:1}
+.bar{height:10px;background:var(--accent-soft);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.bar.sm{height:7px;margin:6px 0 2px}
+.pct{font-variant-numeric:tabular-nums;font-weight:700}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700}
+.pill.warn{background:#fdf3e3;color:var(--warn)}
+html[data-theme="dark"] .pill.warn{background:#3a2a12;color:var(--warn)}
+.exams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.exams{grid-template-columns:1fr}}
+.exam{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card)}
+.exam .d{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.exam .l{font-size:12px;color:var(--muted)}
+details.blk{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px;overflow:hidden}
+details.blk>summary{list-style:none;padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer}
+details.blk>summary::-webkit-details-marker{display:none}
+.blk .num{width:28px;height:28px;flex:0 0 28px;border-radius:9px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:13px;font-weight:700}
+.blk .info{flex:1;min-width:0}
+.blk .name{font-weight:700;font-size:15px}
+.blk .meta{font-size:12px;color:var(--muted)}
+.blk .chev{color:var(--muted);font-size:12px;transition:transform .2s}
+details[open].blk .chev{transform:rotate(180deg)}
+.blkbody{padding:0 14px 10px}
+.topic{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.chk{flex:0 0 26px;width:26px;height:26px;margin-top:1px;border-radius:8px;border:2px solid var(--line);background:transparent;display:grid;place-items:center;color:transparent;font-size:15px;font-weight:700;padding:0}
+.chk.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.topic .tt{flex:1;min-width:0}
+.topic .tt .n{font-size:14.5px}
+.topic.done .tt .n{color:var(--muted);text-decoration:line-through}
+.topic .tt .s{font-size:12px;color:var(--muted);margin-top:2px}
+.src{display:inline-block;margin-top:4px;font-size:12px;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost{background:transparent}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45}
+input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 12px;width:100%}
+textarea{min-height:88px;resize:vertical}
+label.f{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.timer{text-align:center;padding:8px 0 4px}
+.timer .big{font-size:64px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:1px;line-height:1.1}
+.timer .mode{font-size:13px;color:var(--muted);margin-bottom:6px}
+.timer .actions{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.seg{display:flex;gap:6px;background:var(--accent-soft);border-radius:12px;padding:4px;margin:10px 0}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);border-radius:9px;padding:8px 4px;font-size:13px;font-weight:700}
+.seg button.on{background:var(--card);color:var(--accent);box-shadow:var(--shadow)}
+.weekbars{display:flex;align-items:flex-end;gap:8px;height:96px;margin:10px 0 4px}
+.weekbars .d{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.weekbars .b{width:100%;background:var(--accent-soft);border-radius:6px 6px 0 0;min-height:3px;position:relative;overflow:hidden}
+.weekbars .b>i{position:absolute;inset:auto 0 0 0;background:var(--accent);border-radius:6px 6px 0 0}
+.weekbars .lb{font-size:10px;color:var(--muted)}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:10px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.list li:first-child{border-top:0}
+.del{border:0;background:transparent;color:var(--bad);font-size:12px;padding:4px}
+.q{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--card)}
+.q .qt{font-size:14.5px;font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:right;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:11px;padding:11px 12px;margin-bottom:7px;font-size:14px;line-height:1.5}
+.opt.right{border-color:var(--ok);background:rgba(21,128,61,.10);color:var(--ink);font-weight:700}
+.opt.wrong{border-color:var(--bad);background:rgba(185,28,28,.09)}
+.opt:disabled{opacity:1}
+.exp{font-size:13.5px;background:var(--accent-soft);border-radius:11px;padding:10px;margin-top:6px}
+.exp .s{display:block;margin-top:6px;font-size:12px}
+.nav{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20}
+.nav button{flex:1;border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;font-size:11px;font-weight:700;border-radius:10px}
+.nav button.on{color:var(--accent)}
+.nav svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hide{display:none!important}
+.toast{position:fixed;inset:auto 0 calc(84px + env(safe-area-inset-bottom)) 0;display:flex;justify-content:center;pointer-events:none;z-index:30}
+.toast div{background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:13px;font-weight:700;opacity:0;transform:translateY(8px);transition:.25s}
+.toast div.on{opacity:1;transform:none}
+.note{font-size:12.5px;color:var(--muted);border-right:3px solid var(--accent);padding-right:10px;margin-top:10px}
+.srcitem{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.srcitem:first-of-type{border-top:0}
+.srcitem .ic{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:15px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="t">
+      <h1>خطة المرخص</h1>
+      <div class="sub" id="topSub">٢٤ أسبوع · ٧ بلوكات · ٥ ليالي في الأسبوع</div>
+    </div>
+    <button class="iconbtn" id="themeBtn" aria-label="تبديل الوضع الليلي">◐</button>
+  </div>
+  <main>
+    <section id="view-plan"></section>
+    <section id="view-q" class="hide"></section>
+    <section id="view-timer" class="hide"></section>
+    <section id="view-log" class="hide"></section>
+    <section id="view-src" class="hide"></section>
+  </main>
+</div>
+<nav class="nav" id="nav">
+  <button data-v="plan" class="on"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>الخطة</span></button>
+  <button data-v="q"><svg viewBox="0 0 24 24"><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8v.5"/><circle cx="12" cy="17.4" r=".6"/><circle cx="12" cy="12" r="9"/></svg><span>الأسئلة</span></button>
+  <button data-v="timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.8M9 3h6"/></svg><span>المؤقت</span></button>
+  <button data-v="log"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-6M22 19H2"/></svg><span>السجل</span></button>
+  <button data-v="src"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5V5.5"/></svg><span>المصادر</span></button>
+</nav>
+<div class="toast" id="toast"><div></div></div>
+<script>
+"use strict";
+/* ================= البيانات ================= */
+const KEY = "mrcp_plan_v1";
+const START = "2027-01-04";              // بداية الخطة (٢٤ أسبوع)
+const EXAMS = [
+  {label:"MRCP Part 1 — الجلسة الأولى", date:"2027-05-26", apply:"2027-03-09", applyEnd:"2027-03-16"},
+  {label:"MRCP Part 1 — جلسة سبتمبر (المستهدفة)", date:"2027-09-29", apply:"2027-07-13", applyEnd:"2027-07-20"}
+];
+const SRC = {
+  nagi:{n:"Doctor Nagi", u:"https://www.youtube.com/c/PhysiologybyDoctorNagi", t:"مصري · فسيولوجي"},
+  elsherif:{n:"Dr. Mohamed Elsherif", u:"https://www.youtube.com/channel/UCzSg03o0QSVIyNaKhrIArpw", t:"مصري · فسيولوجي"},
+  ninja:{n:"Ninja Nerd", u:"https://www.youtube.com/@NinjaNerdOfficial", t:"أجنبي · أعمق وأقرب لمستوى المرخص"},
+  armando:{n:"Armando Hasudungan", u:"https://www.youtube.com/@ArmandoHasudungan", t:"أجنبي · مراجعة وخرائط ذهنية"}
+};
+const BLOCKS = [
+ {id:"b1", name:"كارديو", weeks:"أسابيع ١–٤", topics:[
+   {id:"c1", n:"فسيولوجيا القلب: الدورة القلبية والنتاج القلبي ومنحنى فرانك-ستارلينج", s:"nagi"},
+   {id:"c2", n:"تنظيم ضغط الدم والـ RAAS والسوائل", s:"nagi"},
+   {id:"c3", n:"ألم الصدر والذبحة المستقرة وغير المستقرة والـ ACS", s:"ninja"},
+   {id:"c4", n:"قصور القلب: الأنواع، تصنيف NYHA، والعلاج الأساسي", s:"ninja"},
+   {id:"c5", n:"اللانظميات: AF وSVT وVT والبلوكات", s:"armando"},
+   {id:"c6", n:"أمراض الصمامات: AS وMR وMS، والتهاب التامور والعضلة القلبية", s:"ninja"}
+ ]},
+ {id:"b2", name:"كلى وحمض-قاعدة", weeks:"أسابيع ٥–٧", topics:[
+   {id:"r1", n:"فسيولوجيا الكلى: GFR والترشيح وإعادة الامتصاص", s:"nagi"},
+   {id:"r2", n:"الصوديوم والماء: نقص وزيادة الصوديوم", s:"elsherif"},
+   {id:"r3", n:"البوتاسيوم واضطرابات الأحماض والقواعد", s:"nagi"},
+   {id:"r4", n:"الفشل الكلوي الحاد AKI: الأسباب والمراحل والعلاج", s:"ninja"},
+   {id:"r5", n:"الفشل الكلوي المزمن CKD: التصنيف والمضاعفات", s:"ninja"},
+   {id:"r6", n:"المتلازمة الكلوية والتهاب الكبيبات وحصوات الكلى", s:"armando"}
+ ]},
+ {id:"b3", name:"تنفس", weeks:"أسابيع ٨–١٠", topics:[
+   {id:"p1", n:"فسيولوجيا التنفس: تبادل الغازات ونسبة V/Q", s:"nagi"},
+   {id:"p2", n:"الربو: التشخيص وخطوات العلاج", s:"ninja"},
+   {id:"p3", n:"COPD والنفاخ الرئوي", s:"ninja"},
+   {id:"p4", n:"الالتهاب الرئوي المكتسب من المجتمع والمضاعفات", s:"armando"},
+   {id:"p5", n:"الجلطة الرئوية PE والـ DVT", s:"ninja"},
+   {id:"p6", n:"السل وأمراض الرئة الخلالية واختبارات وظائف الرئة", s:"nagi"}
+ ]},
+ {id:"b4", name:"غدد", weeks:"أسابيع ١١–١٣", topics:[
+   {id:"e1", n:"الغدة الدرقية: القصور والفرط والعقد", s:"ninja"},
+   {id:"e2", n:"الغدة الكظرية: Addison وCushing وفرط الألدوستيرون", s:"ninja"},
+   {id:"e3", n:"السكري: التشخيص والعلاج وDKA والحالة الإسعافية HHS", s:"elsherif"},
+   {id:"e4", n:"الغدة النخامية: الأورام والنقص", s:"ninja"},
+   {id:"e5", n:"الكالسيوم وجارات الدرقية وهشاشة العظام", s:"nagi"},
+   {id:"e6", n:"اضطرابات الدهون والسمنة والأيض", s:"armando"}
+ ]},
+ {id:"b5", name:"هضمي وكبد", weeks:"أسابيع ١٤–١٦", topics:[
+   {id:"g1", n:"المريء والمعدة: GERD والقرحة وجرثومة المعدة", s:"ninja"},
+   {id:"g2", n:"النزيف الهضمي العلوي والتعامل معه", s:"ninja"},
+   {id:"g3", n:"الأمعاء: IBD والقولون العصبي والزلاكي", s:"armando"},
+   {id:"g4", n:"الكبد: التليف والاعتلال الدماغي والاستسقاء", s:"ninja"},
+   {id:"g5", n:"التهاب البنكرياس الحاد والمزمن", s:"ninja"},
+   {id:"g6", n:"المرارة والتهاب الكبد الفيروسي", s:"armando"}
+ ]},
+ {id:"b6", name:"دم ومناعة", weeks:"أسابيع ١٧–١٩", topics:[
+   {id:"h1", n:"فقر الدم: الأنواع والتشخيص", s:"armando"},
+   {id:"h2", n:"اضطرابات النزاف والصفائح وHIT", s:"ninja"},
+   {id:"h3", n:"أورام الدم: اللوكيميا والليمفوما والميلوما", s:"ninja"},
+   {id:"h4", n:"نقل الدم ومضاعفاته", s:"armando"},
+   {id:"h5", n:"المناعة والذئبة والتهاب الأوعية", s:"ninja"},
+   {id:"h6", n:"الحساسية والمناعة ضد العدوى", s:"nagi"}
+ ]},
+ {id:"b7", name:"أعصاب", weeks:"أسابيع ٢٠–٢٢", topics:[
+   {id:"n1", n:"السكتة الدماغية والنزيف داخل المخ", s:"ninja"},
+   {id:"n2", n:"الصرع وحالة الصرع والأدوية", s:"ninja"},
+   {id:"n3", n:"الأعصاب الطرفية: GBS وCIDP", s:"armando"},
+   {id:"n4", n:"الوهن العضلي وALS والأمراض العضلية", s:"ninja"},
+   {id:"n5", n:"الصداع والدوخة", s:"armando"},
+   {id:"n6", n:"الالتهابات العصبية والباركنسون", s:"ninja"}
+ ]},
+ {id:"b8", name:"مراجعة وامتحانات تجريبية", weeks:"أسابيع ٢٣–٢٤", topics:[
+   {id:"v1", n:"مراجعة سريعة لكل البلوكات", s:"armando"},
+   {id:"v2", n:"امتحان تجريبي كامل ٢٠٠ سؤال بوقت محدد", s:""},
+   {id:"v3", n:"مراجعة الأخطاء والمواضيع الضعيفة", s:""},
+   {id:"v4", n:"ضبط توقيت الحل وقرار جلسة الامتحان", s:""}
+ ]}
+];
+const QS = [
+ {b:"b1", q:"مريض شاب بألم صدري حاد يزيد بالشهيق، ورسم القلب يظهر ارتفاع ST منتشر في معظم الاتجاهات مع انخفاض PR. الأكثر ترجيحًا؟",
+  o:["احتشاء عضلة القلب الحاد STEMI","التهاب التامور الحاد","الجلطة الرئوية","تسلخ الأبهر"], a:1,
+  w:"التهاب التامور الحاد: ألم جنبي يزيد بالشهيق، ارتفاع ST منتشر (مقعر لأعلى) وانخفاض PR. في STEMI الارتفاع موضعي في توزيع شريان واحد مع انعكاس مقابل.",
+  s:{t:"StatPearls — Pericarditis", u:"https://www.ncbi.nlm.nih.gov/books/NBK431080/"}},
+ {b:"b1", q:"مريض بنفخة انقباضية تشع إلى الشرايين السباتية، ونبض ضعيف بطيء الصعود. أفضل وصف للنوع؟",
+  o:["تضيق الأبهر (Aortic stenosis)","قصور الميترالي","القصور الأبهري","تضيق الميترالي"], a:0,
+  w:"تضيق الأبهر يعطي pulsus parvus et tardus (نبض ضعيف متأخر الصعود) ونفخة انقباضية تشع للسباتي، وقد تظهر أعراض الإغماء والذبحة وضيق النفس عند التدهور.",
+  s:{t:"StatPearls — Aortic Stenosis", u:"https://www.ncbi.nlm.nih.gov/books/NBK557628/"}},
+ {b:"b2", q:"تصحيح الصوديوم بسرعة في نقص الصوديوم المزمن يعرّض المريض لأي مضاعفة؟",
+  o:["إزالة الميالين الجسرية المركزية (Osmotic demyelination)","فرط بوتاسيوم الدم","الوذمة الرئوية","الفشل الكبدي"], a:0,
+  w:"المخ يتأقلم على الصوديوم المنخفض، والتصحيح السريع يسبب إزالة الميالين الجسرية المركزية، وأعراضها تظهر بعد أيام وقد تكون غير قابلة للرجوع. لذلك التصحيح يكون تدريجيًا ومراقبًا.",
+  s:{t:"StatPearls — Hyponatremia", u:"https://www.ncbi.nlm.nih.gov/books/NBK470386/"}},
+ {b:"b2", q:"فجوة الأنيونات (Anion gap) تُحسب كالتالي:",
+  o:["Na − (Cl + HCO₃)","(Na + Cl) − HCO₃","Cl − (Na + HCO₃)","Na + Cl + HCO₃"], a:0,
+  w:"فجوة الأنيونات = الصوديوم − (الكلوريد + البيكربونات)، والطبيعي ٨–١٢ (١٢–١٦ لو أضفت البوتاسيوم). تزيد في الحماض اللبني والكيتوني والفشل الكلوي والتسمم.",
+  s:{t:"StatPearls — Anion Gap and Non-Anion Gap Metabolic Acidosis", u:"https://www.ncbi.nlm.nih.gov/books/NBK448090/"}},
+ {b:"b3", q:"في نوبة ربو حادة شديدة تُعالج بالسالبيوتامول بالرذاذ، إضافة أي دواء بالرذاذ حسّنت الوظيفة الرئوية أكثر من السالبيوتامول وحده؟",
+  o:["أيبتروبيوم بروميد","بريدنيزولون فموي","مونتيلوكاست","تيوتروبيوم فقط"], a:0,
+  w:"إضافة أيبتروبيوم bromide بالرذاذ إلى السالبيوتامول أعطت تحسنًا أكبر في FEV1 وبسرعة أكبر من السالبيوتامول وحده في النوبة الشديدة، مع الستيرويد الجهازي كأساس للعلاج.",
+  s:{t:"StatPearls — Status Asthmaticus", u:"https://www.ncbi.nlm.nih.gov/books/NBK526070/"}},
+ {b:"b3", q:"في الالتهاب الرئوي المكتسب من المجتمع، أي مما يلي يُعد من علامات الشدة (معايير الخطر العالية)؟",
+  o:["معدل التنفس أكثر من ٣٠ في الدقيقة","درجة حرارة ٣٨.٥","كحة مصحوبة ببلغم","صداع خفيف"], a:0,
+  w:"من علامات الشدة: تنفس >٣٠، نسبة PaO₂/FiO₂ ≤٢٥٠، إصابة في أكثر من فص، واعتلال دماغي. وجود ٣ علامات أو أكثر يستدعي رعاية أعلى (عناية مركزة).",
+  s:{t:"StatPearls — Community-Acquired Pneumonia", u:"https://www.ncbi.nlm.nih.gov/books/NBK430749/"}},
+ {b:"b4", q:"في الحماض الكيتوني السكري DKA، مريض البوتاسيوم في الدم عنده طبيعي. ماذا يعني ذلك؟",
+  o:["نقص كلي في بوتاسيوم الجسم ويجب تعويضه مع العلاج","لا يحتاج قياس بوتاسيوم","لديه زيادة في بوتاسيوم الجسم","يبدأ الإنسولين قبل السوائل دائمًا"], a:0,
+  w:"الأس الهيدروجيني المنخفض والإنسولين الناقص يدفعان البوتاسيوم خارج الخلية، فيظهر طبيعيًا أو مرتفعًا رغم نقصه الكلي. مع الإنسولين والسوائل يهبط سريعًا، فلازم متابعة البوتاسيوم وتعويضه.",
+  s:{t:"StatPearls — Adult Diabetic Ketoacidosis", u:"https://www.ncbi.nlm.nih.gov/books/NBK560723/"}},
+ {b:"b4", q:"مريض بزيادة وزن وبرودة وتعب وإمساك. أي نتيجة تحاليل تتوافق مع قصور الغدة الدرقية الأولي؟",
+  o:["TSH مرتفع و FT4 منخفض","TSH منخفض و FT4 مرتفع","TSH طبيعي و FT4 مرتفع","TSH منخفض و FT4 طبيعي"], a:0,
+  w:"القصور الأولي (من الغدة نفسها) يعطي TSH مرتفعًا مع FT4 منخفضًا. لو TSH منخفض أو طبيعي مع FT4 منخفض فالمشكلة مركزية (نخامية).",
+  s:{t:"StatPearls — Hypothyroidism", u:"https://www.ncbi.nlm.nih.gov/books/NBK519536/"}},
+ {b:"b5", q:"مريض باستسقاء بطني، وأفضل تحليل لتحديد إن كان السبب بابيًا (ضغط الباب) هو:",
+  o:["فرق الألبومين بين المصل والسائل (SAAG)","عدد كرات الدم البيضاء في السائل","الـ LDH في السائل","قياس السكر في السائل"], a:0,
+  w:"SAAG = ألبومين المصل − ألبومين السائل. القيمة العالية تعني استسقاء بابيًا (تليف كبدي أو قلب)، والمنخفضة تعني أسبابًا أخرى مثل السل أو الأورام أو التهاب البنكرياس.",
+  s:{t:"StatPearls — Ascites", u:"https://www.ncbi.nlm.nih.gov/books/NBK470482/"}},
+ {b:"b6", q:"مريض بفقر دم مع التهاب مزمن، والفيريتين مرتفع قليلًا. ما التفسير؟",
+  o:["الفيريتين يرتفع كرد فعل التهابي وقد يخفي نقص الحديد","ارتفاع الفيريتين ينفي نقص الحديد دائمًا","الفيريتين لا علاقة له بالحديد","الفيريتين يرتفع فقط في أمراض الكبد"], a:0,
+  w:"الفيريتين هو المخزن، لكنه بروتين طور حاد يرتفع في الالتهاب والعدوى وأمراض الكبد، فيمكن أن يكون طبيعيًا أو مرتفعًا مع نقص حديد حقيقي. لذلك يُقرأ مع CRP وصورة الدم ومعامل إشباع الترانسفيرين.",
+  s:{t:"StatPearls — Iron-Deficiency Anemia", u:"https://www.ncbi.nlm.nih.gov/books/NBK448065/"}},
+ {b:"b6", q:"مريض بدأ هيبارين غير مجزأ، وبعد ٧ أيام هبطت الصفائح بنسبة ٤٠٪ مع تورم في الساق. الخطوة الصحيحة؟",
+  o:["إيقاف الهيبارين وبدء مضاد تخثر غير هيباريني مثل أرجاتروبان","زيادة جرعة الهيبارين","نقل صفائح","إيقاف الهيبارين فقط بدون بديل"], a:0,
+  w:"هذا HIT: هبوط الصفائح بين ٥ و١٠ أيام من البداية مع جلطات جديدة. المطلوب إيقاف الهيبارين فورًا وبدء بديل غير هيباريني (أرجاتروبان أو دانابارويد)، ولا تُنقل الصفائح إلا عند نزيف أو جراحة.",
+  s:{t:"StatPearls — Heparin-Induced Thrombocytopenia", u:"https://www.ncbi.nlm.nih.gov/books/NBK482330/"}},
+ {b:"b7", q:"شاب بضعف صاعد في الطرفين وغياب المنعكسات بعد عدوى تنفسية. تحليل السائل النخاعي المتوقع؟",
+  o:["بروتين مرتفع مع عدد خلايا طبيعي (تفريق ألبوميني-خلوي)","بروتين منخفض مع خلايا كثيرة","سكر منخفض جدًا وخلايا كثيرة","سائل نخاعي طبيعي تمامًا"], a:0,
+  w:"هذه صورة متلازمة جيلان-باريه: تفريق ألبوميني-خلوي (بروتين مرتفع وخلايا طبيعية). العلاج دعم التنفس مع IVIG أو تبادل بلازما، ومتابعة السعة الحيوية.",
+  s:{t:"StatPearls — Guillain-Barre Syndrome", u:"https://www.ncbi.nlm.nih.gov/books/NBK532254/"}},
+ {b:"b7", q:"في حالة الصرع المستمرة (Status epilepticus)، الخط الأول للعلاج؟",
+  o:["بنزوديازيبين وريديًا","فينيتوين وريديًا","حمض الفالبرويك","مضاد صرع فموي"], a:0,
+  w:"الخط الأول بنزوديازيبين (مثل لورازيبام أو ميدازولام) وريديًا، ثم مضاد صرع طويل المفعول لو استمرت النوبة، ثم مثبطات مثل الفينوباربيتال أو البروبوفول في الحالات المقاومة.",
+  s:{t:"StatPearls — Status Epilepticus", u:"https://www.ncbi.nlm.nih.gov/books/NBK430686/"}},
+ {b:"b6", q:"مريض سرطان يتلقى كيماوي، حرارته ٣٨.٣ وعدد العدلات منخفض. التصرف الصحيح؟",
+  o:["مضادات حيوية وريدية تجريبية واسعة الطيف خلال ساعة من الوصول","الانتظار ٢٤ ساعة لنتيجة المزرعة","إعطاء خافض حرارة فقط","مضاد حيوي فموي في المنزل"], a:0,
+  w:"قلة العدلات مع حمى حالة طارئة: مضادات حيوية وريدية واسعة الطيف تجريبيًا خلال ساعة، مع مزارع قبلها إن لم تؤخر العلاج، وتقييم سريع لمصدر العدوى.",
+  s:{t:"StatPearls — Febrile Neutropenia", u:"https://www.ncbi.nlm.nih.gov/books/NBK541102/"}},
+ {b:"b5", q:"مريض استسقاء بسبب تليف كبدي. إيه أساس العلاج؟",
+  o:["تقليل الصوديوم في الأكل مع مدرات وعلاج السبب","زيادة شرب الماء","مدرات بولية بدون تقليل الملح","سحب السائل أسبوعيًا فقط"], a:0,
+  w:"الاستسقاء البابي: تقليل الصوديوم (حوالي ٢٠٠٠ مجم في اليوم = ٨٨ ملي مكافئ) مع مدرات بولية (سبيرونولاكتون مع فوروسيميد) وعلاج السبب. سحب السائل لما يكون فيه ضغط على التنفس أو ألم.",
+  s:{t:"StatPearls — Ascites", u:"https://www.ncbi.nlm.nih.gov/books/NBK470482/"}},
+ {b:"b5", q:"أكثر سببين لالتهاب البنكرياس الحاد؟",
+  o:["حصوات المرارة والكحول","العدوى الفيروسية والسمنة","التهاب القولون والقرحة","نقص الكالسيوم ونقص فيتامين د"], a:0,
+  w:"حصوات المرارة والكحول مسؤولان عن معظم الحالات، وبعدهما ارتفاع الدهون الثلاثية والأدوية. التشخيص يحتاج اتنين من تلاتة: ألم مميز، إنزيمات (ليباز/أميليز) ٣ أضعاف الطبيعي، أو أشعة مؤكدة.",
+  s:{t:"StatPearls — Acute Pancreatitis", u:"https://www.ncbi.nlm.nih.gov/books/NBK482468/"}}
+];
+/* ================= الحالة ================= */
+function blank(){return {v:1,done:{},days:{},mocks:[],notes:[],ans:{},theme:"light",focus:25};}
+let S=(function(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.v===1){const b=blank();for(const k in b)if(!(k in r))r[k]=b[k];return r;}}catch(e){}return blank();})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast("المتصفح مش بيسمح بالتخزين — جرّب تفتح الموقع في نافذة عادية");}}
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+function toast(m){const t=$("#toast div");t.textContent=m;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("on"),2200);}
+function pad(n){return n<10?"0"+n:""+n;}
+function dstr(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function today(){return dstr(new Date());}
+function day(k){if(!S.days[k])S.days[k]={q:0,min:0};return S.days[k];}
+function daysBetween(a,b){return Math.round((b-a)/86400000);}
+const AR={"0":"٠","1":"١","2":"٢","3":"٣","4":"٤","5":"٥","6":"٦","7":"٧","8":"٨","9":"٩"};
+function ar(n){return String(n).replace(/[0-9]/g,c=>AR[c]);}
+function totalTopics(){return BLOCKS.reduce((a,b)=>a+b.topics.length,0);}
+function doneCount(){return BLOCKS.reduce((a,b)=>a+b.topics.filter(t=>S.done[t.id]).length,0);}
+function pct(a,b){return b?Math.round(a/b*100):0;}
+
+/* ================= الخطة ================= */
+function viewPlan(){
+  const tot=totalTopics(),dn=doneCount(),pc=pct(dn,tot);
+  const start=new Date(START+"T00:00:00"),now=new Date();now.setHours(0,0,0,0);
+  const diff=daysBetween(start,now);
+  let wkTxt;
+  if(diff<0)wkTxt="الخطة تبدأ "+ar("4")+" يناير "+ar("2027");
+  else{const w=Math.floor(diff/7)+1;wkTxt=w>24?"خلصت الـ٢٤ أسبوع":"الأسبوع "+ar(w)+" من ٢٤";}
+  let exams="";
+  EXAMS.forEach(e=>{
+    const d=new Date(e.date+"T00:00:00"),n=daysBetween(now,d);
+    const ap=new Date(e.apply+"T00:00:00"),apn=daysBetween(now,ap),ape=daysBetween(now,new Date(e.applyEnd+"T00:00:00"));
+    let line = n>=0? "باقي "+ar(n)+" يوم" : "عدّى";
+    let apTxt = apn>0? "التقديم يفتح "+ar(apn)+" يوم" : (ape>=0? "التقديم مفتوح دلوقتي" : "التقديم قفل");
+    exams+=`<div class="exam"><div class="l">${e.label}</div><div class="d">${line}</div>
+      <div class="l">${ar(e.date.split("-")[2])}/${ar(e.date.split("-")[1])}/${ar(e.date.split("-")[0])} · ${apTxt}</div></div>`;
+  });
+  const days=new Date();const dd=new Date(START+"T00:00:00");
+  const apNow=daysBetween(now,new Date("2027-03-09T00:00:00"));
+  const apWarn = apNow<=30&&apNow>-14 ? `<div class="pill warn" style="margin-top:10px">قرار جلسة مايو: التقديم ٩–١٦ مارس ٢٠٢٧</div>`:"";
+  let blocksHTML="";
+  BLOCKS.forEach((b,i)=>{
+    const d=b.topics.filter(t=>S.done[t.id]).length,p=pct(d,b.topics.length);
+    blocksHTML+=`<details class="blk" data-b="${b.id}">
+      <summary><span class="num">${ar(i+1)}</span>
+        <div class="info"><div class="name">${b.name}</div>
+        <div class="meta" data-meta="${b.id}">${b.weeks} · ${ar(d)} من ${ar(b.topics.length)}</div>
+        <div class="bar sm"><i data-bar="${b.id}" style="width:${p}%"></i></div></div>
+        <span class="chev">▾</span></summary>
+      <div class="blkbody">${b.topics.map(t=>{
+        const on=!!S.done[t.id], s=t.s?SRC[t.s]:null;
+        return `<div class="topic ${on?"done":""}" data-t="${t.id}">
+          <button class="chk ${on?"on":""}" data-act="toggle" data-id="${t.id}" aria-label="إتمام الموضوع">✓</button>
+          <div class="tt"><div class="n">${t.n}</div>
+          ${s?`<a class="src" href="${s.u}" target="_blank" rel="noopener">مصدر مقترح: ${s.n} ↗</a>`:""}</div></div>`;
+      }).join("")}</div></details>`;
+  });
+  $("#view-plan").innerHTML=`
+    <div class="card">
+      <div class="row between"><h2 style="margin:0">التقدم الكلي</h2><span class="pill">${wkTxt}</span></div>
+      <div class="row between" style="margin-top:8px"><span class="muted small">${ar(dn)} من ${ar(tot)} موضوع</span><span class="pct" id="ovPct">${ar(pc)}٪</span></div>
+      <div class="bar"><i id="ovBar" style="width:${pc}%"></i></div>
+      <div class="small muted" style="margin-top:8px">٥ ليالي في الأسبوع · ٦٠–٩٠ دقيقة · ١٠ أسئلة كل يوم من أول يوم</div>
+    </div>
+    <div class="card">
+      <h2>مواعيد الامتحان</h2>
+      <div class="exams">${exams}</div>
+      <div class="note">الهدف: جلسة ٢٩ سبتمبر ٢٠٢٧. وقرار جلسة مايو يتاخد في مارس ٢٠٢٧، لو خلّصت الفسيولوجي وبلوكين مرضيين وعملت امتحان ٢٠٠ سؤال فوق ٦٠٪.</div>
+      ${apWarn}
+    </div>
+    <div class="card">
+      <h2>إيقاع الخطة</h2>
+      <div class="small">٢٤ أسبوع تبدأ ٤ يناير ٢٠٢٧. كل ٣ أسابيع فيه نقطة مراجعة: ٢٥ سؤال في وقت محدد، ومراجعة الأخطاء قبل ما تكمل.</div>
+      <div class="note">الأسئلة اليومية من بنك أسئلة (PassMedicine أو غيره) — المنصة دي للتنظيم والتتبع. الأسئلة اللي جوه تبويب «الأسئلة» مكتوبة عندنا من مصادر مفتوحة ومصدرها مكتوب جنبها.</div>
+    </div>
+    <div class="row between" style="margin:6px 2px 10px"><h2 style="font-size:15px">البلوكات</h2><span class="muted tiny">اضغط على أي بلوك يفتح</span></div>
+    ${blocksHTML}`;
+}
+function updateProgress(){
+  const tot=totalTopics(),dn=doneCount(),pc=pct(dn,tot);
+  const ov=$("#ovBar"),op=$("#ovPct");
+  if(ov){ov.style.width=pc+"%";op.textContent=ar(pc)+"٪";}
+  BLOCKS.forEach(b=>{
+    const d=b.topics.filter(t=>S.done[t.id]).length,p=pct(d,b.topics.length);
+    const bar=document.querySelector(`[data-bar="${b.id}"]`),meta=document.querySelector(`[data-meta="${b.id}"]`);
+    if(bar)bar.style.width=p+"%";
+    if(meta)meta.textContent=b.weeks+" · "+ar(d)+" من "+ar(b.topics.length);
+  });
+  const sub=$("#topSub");if(sub)sub.textContent=ar(dn)+" من "+ar(tot)+" موضوع مكتمل";
+}
+
+/* ================= الأسئلة ================= */
+function viewQ(){
+  const answered=Object.keys(S.ans).length;
+  let html=`<div class="card"><div class="row between"><h2 style="margin:0">أسئلتنا</h2><span class="pill">${ar(answered)} من ${ar(QS.length)}</span></div>
+    <div class="small muted" style="margin-top:6px">أسئلة مكتوبة عندنا من مصادر مفتوحة، وكل سؤال مصدره مكتوب تحته. مش منقولة من PassMedicine ولا أي بنك مدفوع.</div></div>`;
+  BLOCKS.forEach(b=>{
+    const list=QS.filter(q=>q.b===b.id);if(!list.length)return;
+    html+=`<div class="row between" style="margin:14px 2px 8px"><h2 style="font-size:15px">${b.name}</h2></div>`;
+    list.forEach(q=>{
+      const idx=QS.indexOf(q),chosen=S.ans[idx],done=chosen!==undefined;
+      html+=`<div class="q"><div class="qt">${q.q}</div>`;
+      q.o.forEach((o,i)=>{
+        let cls="opt";
+        if(done){if(i===q.a)cls+=" right";else if(i===chosen)cls+=" wrong";}
+        html+=`<button class="${cls}" data-act="ans" data-i="${idx}" data-o="${i}" ${done?"disabled":""}>${o}</button>`;
+      });
+      if(done){
+        html+=`<div class="exp">${chosen===q.a?"<b>صح ✓</b> ":"<b>الإجابة الصح:</b> "+q.o[q.a]+" — "}${q.w}
+          <a class="s" href="${q.s.u}" target="_blank" rel="noopener">المصدر: ${q.s.t} ↗</a></div>`;
+      }
+      html+=`</div>`;
+    });
+  });
+  html+=`<button class="btn ghost block" data-act="resetAns" style="margin:6px 0 18px">مسح إجاباتي وإعادة المحاولة</button>`;
+  $("#view-q").innerHTML=html;
+}
+
+/* ================= المؤقت ================= */
+let T={mode:"focus",len:S.focus*60,left:S.focus*60,run:false,id:null};
+function viewTimer(){
+  const m=Math.floor(T.left/60),s=T.left%60;
+  const mins=day(today()).min||0;
+  $("#view-timer").innerHTML=`
+    <div class="card timer">
+      <div class="mode">${T.mode==="focus"?"وقت مذاكرة":"راحة"}</div>
+      <div class="big" id="tBig">${pad(m)}:${pad(s)}</div>
+      <div class="seg" id="tSeg">
+        ${[25,45,60].map(v=>`<button data-act="tPreset" data-m="${v}" class="${T.len===v*60?"on":""}" ${T.run?"disabled":""}>${ar(v)} دقيقة</button>`).join("")}
+      </div>
+      <div class="actions">
+        <button class="btn primary" data-act="tStart">${T.run?"وقّف":"ابدأ"}</button>
+        <button class="btn" data-act="tReset">تصفير</button>
+      </div>
+      <div class="small muted" style="margin-top:12px">دقايق النهاردة في السجل: <b>${ar(mins)}</b> دقيقة</div>
+    </div>
+    <div class="card">
+      <h2>إزاي تستخدمه</h2>
+      <div class="small">اختار ٢٥ أو ٤٥ أو ٦٠ دقيقة، وابدأ. لما الوقت يخلص بنضيفه للسجل لوحدنا ونحولك لراحة ٥ دقايق. الهدف في الليلة ٦٠–٩٠ دقيقة، يعني جلستين أو تلاتة.</div>
+      <div class="note">سيب الشاشة مفتوحة. لو قفلت التطبيق المؤقت بيقف، بس الدقايق اللي خلصت قبل كده محفوظة في السجل.</div>
+    </div>`;
+}
+function tick(){
+  T.left--;
+  const b=$("#tBig");
+  if(b)b.textContent=pad(Math.floor(T.left/60))+":"+pad(T.left%60);
+  if(T.left<=0)finishTimer();
+}
+function startTimer(){
+  if(T.run){T.run=false;clearInterval(T.id);T.id=null;viewTimer();return;}
+  T.run=true;T.id=setInterval(tick,1000);viewTimer();
+}
+function resetTimer(){clearInterval(T.id);T.id=null;T.run=false;T.left=T.len;viewTimer();}
+function finishTimer(){
+  clearInterval(T.id);T.id=null;T.run=false;
+  if(T.mode==="focus"){
+    const d=day(today());d.min=(d.min||0)+Math.round(T.len/60);save();
+    toast("خلصت "+ar(Math.round(T.len/60))+" دقيقة — سجلناها");
+    T.mode="break";T.len=5*60;T.left=T.len;
+  }else{
+    toast("خلصت الراحة — نرجع للمذاكرة");
+    T.mode="focus";T.len=S.focus*60;T.left=T.len;
+  }
+  viewTimer();
+}
+
+/* ================= السجل ================= */
+const WD=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const WDS=["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
+function last7(){
+  const out=[];
+  for(let i=6;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);const k=dstr(d);out.push({k,d,v:(S.days[k]||{}).q||0,m:(S.days[k]||{}).min||0});}
+  return out;
+}
+function viewLog(){
+  const t=day(today());
+  const w=last7(),mx=Math.max(1,...w.map(x=>x.v));
+  const sumQ=w.reduce((a,x)=>a+x.v,0),sumM=w.reduce((a,x)=>a+x.m,0);
+  const mocks=S.mocks.slice().sort((a,b)=>b.date.localeCompare(a.date));
+  const notes=S.notes.slice().sort((a,b)=>b.ts.localeCompare(a.ts));
+  $("#view-log").innerHTML=`
+    <div class="card">
+      <h2>النهاردة · ${ar(new Date().getDate())}/${ar(new Date().getMonth()+1)}</h2>
+      <div class="grid2">
+        <div><label class="f">أسئلة حليتها</label><input type="number" inputmode="numeric" min="0" data-f="q" value="${t.q||0}"></div>
+        <div><label class="f">دقايق مذاكرة</label><input type="number" inputmode="numeric" min="0" data-f="min" value="${t.min||0}"></div>
+      </div>
+      <div class="row" style="margin-top:10px;gap:8px">
+        <button class="btn" data-act="addQ" data-n="5">+٥ أسئلة</button>
+        <button class="btn" data-act="addQ" data-n="10">+١٠ أسئلة</button>
+      </div>
+      <div class="small muted" style="margin-top:8px">الهدف اليومي ١٠ أسئلة. الدقايق بتزيد لوحدها من المؤقت.</div>
+    </div>
+    <div class="card">
+      <h2>آخر ٧ أيام</h2>
+      <div class="weekbars">${w.map(x=>`<div class="d"><div class="b" style="height:100%"><i style="height:${x.v?Math.max(Math.round(x.v/mx*100),4):2}%;background:${x.v?"var(--accent)":"var(--line)"}"></i></div><div class="lb">${WDS[x.d.getDay()]}</div><div class="lb">${ar(x.v)}</div></div>`).join("")}</div>
+      <div class="small muted">إجمالي الأسبوع: <b>${ar(sumQ)}</b> سؤال · <b>${ar(sumM)}</b> دقيقة</div>
+    </div>
+    <div class="card">
+      <h2>امتحانات تجريبية</h2>
+      <label class="f">اسم الامتحان</label><input id="mLabel" placeholder="مثال: امتحان ٢٥ سؤال — كارديو">
+      <div class="grid2">
+        <div><label class="f">التاريخ</label><input id="mDate" type="date" value="${today()}"></div>
+        <div><label class="f">الدرجة</label><input id="mScore" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+      </div>
+      <label class="f">من كام</label><input id="mTotal" type="number" inputmode="numeric" min="1" value="25">
+      <button class="btn primary block" data-act="addMock" style="margin-top:12px">سجّل النتيجة</button>
+      <ul class="list" style="margin-top:8px">
+        ${mocks.length?mocks.map(m=>{const p=m.total?Math.round(m.score/m.total*100):0;return `<li><div style="flex:1"><div class="small"><b>${m.label||"امتحان"}</b> · ${ar(m.score)}/${ar(m.total)}</div><div class="tiny muted">${ar(m.date)} · <span style="color:${p>=60?"var(--ok)":"var(--warn)"};font-weight:700">${ar(p)}٪</span>${p>=60?" · كويس":" · تحت ٦٠٪"}</div></div><button class="del" data-act="delMock" data-id="${m.id}">حذف</button></li>`;}).join(""):`<li class="small muted">مفيش نتايج مسجلة لسه.</li>`}
+      </ul>
+    </div>
+    <div class="card">
+      <h2>ملاحظات</h2>
+      <textarea id="nText" placeholder="حاجة عايز تفتكرها: موضوع ضعيف، سؤال غلطت فيه، حاجة تراجعها بكرة..."></textarea>
+      <button class="btn primary block" data-act="addNote" style="margin-top:10px">احفظ الملاحظة</button>
+      <ul class="list" style="margin-top:8px">
+        ${notes.length?notes.map(n=>`<li><div style="flex:1"><div class="small">${n.text.replace(/</g,"&lt;")}</div><div class="tiny muted">${ar(n.ts.slice(0,10))}</div></div><button class="del" data-act="delNote" data-id="${n.id}">حذف</button></li>`).join(""):`<li class="small muted">مفيش ملاحظات.</li>`}
+      </ul>
+    </div>
+    <div class="card">
+      <h2>نسخة احتياطية</h2>
+      <div class="small muted">كل بياناتك محفوظة في المتصفح على جهازك بس. لو مسحت بيانات المتصفح هتضيع، فخد نسخة من وقت للتاني.</div>
+      <div class="row" style="margin-top:10px;gap:8px">
+        <button class="btn" data-act="export" style="flex:1">تصدير نسخة</button>
+        <button class="btn" data-act="importBtn" style="flex:1">استيراد نسخة</button>
+      </div>
+      <input type="file" id="impFile" accept="application/json,.json" class="hide">
+      <button class="btn ghost block" data-act="resetAll" style="margin-top:12px;color:var(--bad)">مسح كل البيانات</button>
+    </div>`;
+}
+
+/* ================= المصادر ================= */
+function viewSrc(){
+  const items=Object.keys(SRC).map(k=>{const s=SRC[k];return `<div class="srcitem"><div class="ic">▶</div><div style="flex:1"><a href="${s.u}" target="_blank" rel="noopener"><b>${s.n}</b></a><div class="tiny muted">${s.t}</div></div></div>`;}).join("");
+  $("#view-src").innerHTML=`
+    <div class="card">
+      <h2>شرح الفسيولوجي (مجاني)</h2>
+      ${items}
+      <div class="note">الترتيب المقترح: ابدأ بـ Doctor Nagi أو Elsherif للشرح بالعربي، وبعدين Ninja Nerd للتفاصيل اللي محتاجة عمق، وArmando للمراجعة السريعة والخرائط.</div>
+    </div>
+    <div class="card">
+      <h2>بنك الأسئلة</h2>
+      <div class="small">الأسئلة اليومية (١٠ في اليوم) من بنك أسئلة طبي. PassMedicine هو اللي اتفقنا عليه، وفيه نسخة تجريبية أسبوعين تبدأ بيها من غير دفع.</div>
+      <div class="note">مفيش هنا أي سؤال منقول من بنك مدفوع. الأسئلة اللي في تبويب «الأسئلة» مكتوبة عندنا من مصادر مفتوحة، ومصدر كل سؤال مكتوب تحته.</div>
+    </div>
+    <div class="card">
+      <h2>مصادر الأسئلة</h2>
+      <div class="small">StatPearls على NCBI Bookshelf — مرجع طبي مفتوح، وكل لينك في تبويب الأسئلة بيوديك للمقال اللي السؤال متاخد منه.</div>
+      <a class="src" href="https://www.ncbi.nlm.nih.gov/books/NBK430685/" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px">StatPearls على NCBI ↗</a>
+    </div>
+    <div class="card">
+      <h2>الامتحان الرسمي</h2>
+      <div class="small">مواعيد MRCP Part 1 ومواعيد التقديم بتتأكد من موقع Federation of Royal Colleges:</div>
+      <a class="src" href="https://www.thefederation.uk/" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px">thefederation.uk ↗</a>
+      <div class="note">التواريخ المكتوبة في التطبيق: ٢٦ مايو ٢٠٢٧ (تقديم ٩–١٦ مارس) و٢٩ سبتمبر ٢٠٢٧ (تقديم ١٣–٢٠ يوليو). راجعها على الموقع قبل ما تدفع أي رسوم.</div>
+    </div>`;
+}
+
+/* ================= التنقل والأحداث ================= */
+function show(v){
+  ["plan","q","timer","log","src"].forEach(k=>$("#view-"+k).classList.toggle("hide",k!==v));
+  $$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  window.scrollTo({top:0,behavior:"instant"});
+  if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);
+}
+function applyTheme(){document.documentElement.setAttribute("data-theme",S.theme==="dark"?"dark":"light");}
+function doExport(){
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="mrcp-backup-"+today()+".json";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("نزّلنا النسخة على جهازك");
+}
+document.addEventListener("click",e=>{
+  const nb=e.target.closest("#nav button");
+  if(nb){show(nb.dataset.v);return;}
+  const el=e.target.closest("[data-act]");if(!el)return;
+  const act=el.dataset.act;
+  if(act==="toggle"){
+    const id=el.dataset.id;
+    if(S.done[id])delete S.done[id];else S.done[id]=true;
+    save();
+    const row=el.closest(".topic");if(row){row.classList.toggle("done",!!S.done[id]);el.classList.toggle("on",!!S.done[id]);}
+    updateProgress();
+  }
+  else if(act==="ans"){
+    const i=+el.dataset.i,o=+el.dataset.o;
+    if(S.ans[i]!==undefined)return;
+    S.ans[i]=o;save();viewQ();
+  }
+  else if(act==="resetAns"){
+    if(confirm("تمسح كل إجاباتك وتبدأ الأسئلة من الأول؟")){S.ans={};save();viewQ();}
+  }
+  else if(act==="tPreset"){
+    const m=+el.dataset.m;S.focus=m;save();
+    clearInterval(T.id);T.id=null;T.run=false;T.mode="focus";T.len=m*60;T.left=T.len;viewTimer();
+  }
+  else if(act==="tStart"){startTimer();}
+  else if(act==="tReset"){resetTimer();}
+  else if(act==="addQ"){
+    const d=day(today());d.q=(d.q||0)+(+el.dataset.n);save();viewLog();toast("اتسجلت");
+  }
+  else if(act==="addMock"){
+    const label=($("#mLabel").value||"").trim(),date=$("#mDate").value||today();
+    const score=+$("#mScore").value,total=+$("#mTotal").value;
+    if(!$("#mScore").value||!total||total<1){toast("اكتب الدرجة ومن كام");return;}
+    S.mocks.push({id:"m"+Date.now(),label,date,score,total});save();viewLog();toast("اتسجلت النتيجة");
+  }
+  else if(act==="delMock"){S.mocks=S.mocks.filter(m=>m.id!==el.dataset.id);save();viewLog();}
+  else if(act==="addNote"){
+    const t=($("#nText").value||"").trim();if(!t){toast("اكتب الملاحظة الأول");return;}
+    S.notes.push({id:"n"+Date.now(),ts:new Date().toISOString(),text:t});save();viewLog();toast("اتحفظت");
+  }
+  else if(act==="delNote"){S.notes=S.notes.filter(n=>n.id!==el.dataset.id);save();viewLog();}
+  else if(act==="export"){doExport();}
+  else if(act==="importBtn"){$("#impFile").click();}
+  else if(act==="resetAll"){
+    if(confirm("هتمسح كل التقدم والأسئلة والملاحظات من الجهاز. متأكد؟")){
+      const th=S.theme;S=blank();S.theme=th;save();applyTheme();viewPlan();viewQ();viewTimer();viewLog();viewSrc();toast("اتمسحت البيانات");
+    }
+  }
+});
+document.addEventListener("change",e=>{
+  const el=e.target;
+  if(el.id==="impFile"&&el.files&&el.files[0]){
+    const r=new FileReader();
+    r.onload=()=>{try{
+      const d=JSON.parse(r.result);
+      if(!d||d.v!==1)throw 0;
+      const b=blank();for(const k in b)if(!(k in d))d[k]=b[k];
+      S=d;save();applyTheme();viewPlan();viewQ();viewTimer();viewLog();viewSrc();toast("تم استيراد النسخة");
+    }catch(err){toast("الملف مش نسخة صحيحة");}};
+    r.readAsText(el.files[0]);return;
+  }
+  if(el.dataset&&el.dataset.f){
+    const d=day(today());d[el.dataset.f]=Math.max(0,parseInt(el.value||"0",10)||0);save();
+    if(el.dataset.f==="min")viewLog();
+  }
+});
+$("#themeBtn").addEventListener("click",()=>{S.theme=S.theme==="dark"?"light":"dark";save();applyTheme();});
+
+/* ================= التشغيل ================= */
+applyTheme();
+viewPlan();viewQ();viewTimer();viewLog();viewSrc();
+updateProgress();
+$("#topSub").textContent=ar(doneCount())+" من "+ar(totalTopics())+" موضوع مكتمل";
+const hv=(location.hash||"").slice(1);
+show(["plan","q","timer","log","src"].indexOf(hv)>=0?hv:"plan");
+</script>
+</body>
+</html>
