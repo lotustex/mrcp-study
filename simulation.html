@@ -112,7 +112,9 @@ const SRC = {
   esc:{n:"ESC 2023 — ACS Guidelines", u:"https://doi.org/10.1093/eurheartj/ehad191"},
   nice:{n:"NICE NG185 — Acute coronary syndromes (2020)", u:"https://www.nice.org.uk/guidance/ng185"},
   cg95:{n:"NICE CG95 — Chest pain of recent onset", u:"https://www.nice.org.uk/guidance/cg95"},
-  bnf:{n:"BNF (NICE) — جرعات الأدوية", u:"https://bnf.nice.org.uk/"}
+  bnf:{n:"BNF (NICE) — جرعات الأدوية", u:"https://bnf.nice.org.uk/"},
+  stat_rv:{n:"StatPearls — Right Ventricular Myocardial Infarction", u:"https://www.ncbi.nlm.nih.gov/books/NBK431048/"},
+  stat_imi:{n:"StatPearls — Inferior Myocardial Infarction", u:"https://www.ncbi.nlm.nih.gov/books/NBK470572/"}
 };
 
 const CASE = {
@@ -135,7 +137,7 @@ const STAGES = [
     hint:"الطوارئ بتكافئ السؤال اللي بيغيّر قرارك، مش السؤال اللي بيملا الورقة.",
     options:[
       {id:"onset", label:"الألم بدأ إمتى، وبيطول قد إيه، وبييجي على فترات ولا مستمر؟", pts:2, tone:"good",
-       fb:"أهم سؤال. الألم المستمر أكتر من ٢٠ دقيقة بيحوّل الشك من ذبحة مستقرة لمتلازمة إكليلية حادة.",
+       fb:"أهم سؤال. الألم المستمر أكتر من ١٥ دقيقة بيحوّل الشك من ذبحة مستقرة لمتلازمة إكليلية حادة.",
        src:"cg95"},
       {id:"rad", label:"بينتشر فين؟", pts:2, tone:"good",
        fb:"الانتشار للذراع أو الفك أو الظهر بيرفع احتمال الأصل القلبي بشكل كبير.",
@@ -228,7 +230,7 @@ STAGES.push(
     hint:"بص على المجموعات: II و III و aVF، وقارنهم بـ I و aVL.",
     options:[
       {id:"inferior", label:"ارتفاع ST في II و III و aVF، مع انخفاض متبادل في I و aVL → STEMI سفلي", pts:4, tone:"good",
-       fb:"مظبوط. ارتفاع ST في قطبين متجاورين أو أكتر = STEMI. التغييرات المتبادلة في I و aVL بتأكد إن الارتفاع حقيقي مش تصنّع.",
+       fb:"مظبوط. ارتفاع ST في قطبين متجاورين أو أكتر = STEMI. التغييرات المتبادلة في I و aVL بتأكد إن الارتفاع حقيقي مش تصنّع. ولاحظ: ارتفاع ST في III أعلى من II بيرجّح إن المسؤول RCA.",
        src:"esc"},
       {id:"anterior", label:"ارتفاع ST في V1–V4 → STEMI أمامي", pts:0, tone:"bad",
        fb:"الارتفاع هنا في الأقطاب السفلية مش الصدرية. لو كان أمامي كان هيبان في V1–V4.",
@@ -263,7 +265,8 @@ STAGES.push(
        fb:"خطر. الألم مش بيتزوّد بالضغط على الصدر، وفيه ارتفاع ST. ده مش ألم جدار صدر.",
        src:"cg95"}
     ],
-    reveal:"التشخيص: STEMI سفلي. الانسداد المتوقع في الشريان التاجي الأيمن (RCA)، وأحيانًا الشريان المحيطي (LCx) في الحالات السفلية الجانبية."
+    reveal:"التشخيص: STEMI سفلي. الانسداد غالبًا في الشريان التاجي الأيمن (RCA) في الدوران الأيمن السائد، وأحيانًا في الشريان المحيطي (LCx) لو الدوران أيسر سائد. وارتفاع ST في III أعلى من II بيرجّح RCA.",
+    revealSrc:"stat_imi"
   }
 );
 
@@ -314,8 +317,8 @@ STAGES.push(
     hint:"ضغط واطي + JVP عالي + رئة نضيفة = مش فشل قلب أيسر. فكر في البطين الأيمن.",
     options:[
       {id:"rv", label:"أشك في احتشاء البطين الأيمن: ممنوع نيترات، سوائل بحرص، وكمّل للقسطرة", pts:4, tone:"good",
-       fb:"صح. ESC بتقول النيترات ممنوعة في احتشاء البطين الأيمن (كمان في انخفاض الضغط). العلاج هنا سوائل بحرص مع إعادة التروية العاجلة.",
-       src:"esc"},
+       fb:"صح. ESC بتمنع النيترات في احتشاء البطين الأيمن (وفي انخفاض الضغط). وStatPearls بتوصف تحدي سوائل ٥٠٠ مل كريستالويد مع مراقبة الاستجابة (الهدف ضغط وريدي وداجي ١٠–١٢ سم مية، والزيادة الزيادة بتضرّ)، وتجنّب النيترات والمدرات، مع إعادة التروية العاجلة.",
+       src:"stat_rv"},
       {id:"gtn2", label:"نيترو جلسرين تحت اللسان", pts:0, tone:"danger",
        fb:"خطر. النيترات بتقلل الحمولة القبلية، وفي احتشاء البطين الأيمن ده بينزّل الضغط أكتر. ESC بتمنعها صريح في الحالة دي.",
        src:"esc"},
@@ -491,6 +494,11 @@ function renderStage(){
     }
   });
   const ready = picks.length === need;
+  if(ready && st.reveal){
+    h += '<div class="reveal"><b>اللي حصل</b>' + esc(st.reveal)
+      + (st.revealSrc && SRC[st.revealSrc] ? '<span class="src" style="display:block;margin-top:4px;font-size:11.5px;color:var(--muted)">المصدر: ' + esc(SRC[st.revealSrc].n) + '</span>' : "")
+      + "</div>";
+  }
   h += '<button class="btn" id="next" data-act="next"' + (ready ? "" : " disabled") + ">"
     + (S.i === TOTAL - 1 ? "شوف النتيجة" : "التالي") + "</button>";
   h += "</div>";
