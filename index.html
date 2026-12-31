@@ -345,6 +345,11 @@ function viewPlan(){
       }).join("")}</div></details>`;
   });
   $("#view-plan").innerHTML=`
+    <a class="card" href="simulation.html" style="display:block;text-decoration:none;color:inherit;border-color:var(--accent)">
+      <div class="row between"><h2 style="margin:0">غرفة المحاكاة — ألم صدر</h2><span class="pill">جديد</span></div>
+      <div class="small muted" style="margin-top:6px">حالة STEMI كاملة: تاريخ، فحص، فحوصات، تشخيص، وعلاج — بتصحيح بعد كل اختيار ونتيجة في الآخر.</div>
+      <div class="small" style="margin-top:8px;color:var(--accent);font-weight:700">ادخل الغرفة ←</div>
+    </a>
     <div class="card">
       <div class="row between"><h2 style="margin:0">التقدم الكلي</h2><span class="pill">${wkTxt}</span></div>
       <div class="row between" style="margin-top:8px"><span class="muted small">${ar(dn)} من ${ar(tot)} موضوع</span><span class="pct" id="ovPct">${ar(pc)}٪</span></div>
@@ -637,3 +642,4 @@ show(["plan","q","timer","log","src"].indexOf(hv)>=0?hv:"plan");
 </script>
 </body>
 </html>
+

@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>غرفة المحاكاة — ألم صدر · منصة المرخص</title>
+<style>
+:root{
+  --bg:#f5f7f7; --card:#ffffff; --ink:#12211f; --muted:#68787a; --line:#e2e8e7;
+  --accent:#0f766e; --accent-soft:#e6f2f0; --warn:#b45309; --ok:#15803d; --bad:#b91c1c;
+  --shadow:0 1px 2px rgba(16,40,38,.06), 0 8px 24px rgba(16,40,38,.05);
+  --r:16px;
+}
+html[data-theme="dark"]{
+  --bg:#0e1514; --card:#17201f; --ink:#e9efee; --muted:#9aadaa; --line:#253230;
+  --accent:#2dd4bf; --accent-soft:#14312d; --warn:#f59e0b; --ok:#4ade80; --bad:#f87171;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,"Cairo",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.65;padding-bottom:calc(26px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 8px}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.4}
+a{color:var(--accent);text-decoration:none}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+.top{display:flex;align-items:center;gap:10px;padding:6px 2px 12px}
+.top .t{flex:1}
+.top h1{font-size:18px}
+.top .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.iconbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;font-size:17px;text-decoration:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.tiny{font-size:12px}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.spacer{flex:1}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700}
+.pill.warn{background:#fdf3e3;color:var(--warn)}
+html[data-theme="dark"] .pill.warn{background:#3a2a12}
+.pill.bad{background:#fdeaea;color:var(--bad)}
+html[data-theme="dark"] .pill.bad{background:#3a1a1a}
+.bar{height:8px;background:var(--accent-soft);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.vitals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.vit{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.vit b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.vit span{font-size:11.5px;color:var(--muted)}
+.steps{display:flex;gap:6px;margin:2px 0 12px}
+.steps i{flex:1;height:6px;border-radius:99px;background:var(--line)}
+.steps i.on{background:var(--accent)}
+.steps i.past{background:var(--accent);opacity:.45}
+.q{font-size:16.5px;font-weight:700;margin:2px 0 4px}
+.hint{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.opt{display:block;width:100%;text-align:right;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;margin-bottom:9px;color:var(--ink);transition:border-color .15s,background .15s;position:relative}
+.opt:active{transform:scale(.995)}
+.opt .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;margin-inline-end:7px;vertical-align:middle}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.good{border-color:var(--ok)}
+.opt.ok{border-color:var(--warn)}
+.opt.bad,.opt.danger{border-color:var(--bad)}
+.opt[disabled]{opacity:.9;cursor:default}
+.fb{border-radius:12px;padding:9px 11px;margin:-4px 0 10px;font-size:13.5px;line-height:1.6;border:1px solid var(--line)}
+.fb.good{background:rgba(21,128,61,.08);border-color:rgba(21,128,61,.35)}
+.fb.ok{background:rgba(180,83,9,.08);border-color:rgba(180,83,9,.3)}
+.fb.bad,.fb.danger{background:rgba(185,28,28,.07);border-color:rgba(185,28,28,.3)}
+.fb .src{display:block;margin-top:4px;font-size:11.5px;color:var(--muted)}
+.reveal{border-inline-start:3px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+.reveal b{display:block;font-size:12px;color:var(--accent);margin-bottom:3px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:13px;background:var(--accent);color:#fff;font-weight:700;font-size:15.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn:disabled{opacity:.45}
+.btn+.btn{margin-top:9px}
+.scorebig{font-size:42px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.brk{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
+.brk:first-child{border-top:0}
+.flag{display:inline-block;margin-inline-start:6px;font-size:11px;font-weight:700;color:var(--bad)}
+ul.recap{margin:6px 0 0;padding-inline-start:18px;font-size:14px}
+ul.recap li{margin-bottom:6px}
+details.srcs{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px}
+details.srcs>summary{list-style:none;padding:12px 14px;font-weight:700;font-size:14px;cursor:pointer}
+details.srcs>summary::-webkit-details-marker{display:none}
+details.srcs .in{padding:0 14px 12px;font-size:13px}
+details.srcs li{margin-bottom:7px}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="iconbtn" href="index.html" aria-label="رجوع للمنصة">→</a>
+    <div class="t">
+      <h1>غرفة المحاكاة: ألم صدر</h1>
+      <div class="sub" id="sub">طب باطنة · حالة STEMI · ٦ مراحل</div>
+    </div>
+    <button class="iconbtn" id="themeBtn" aria-label="تبديل الوضع الليلي">◐</button>
+  </div>
+  <div class="steps" id="steps"></div>
+  <div id="view"></div>
+  <div class="note">الحالة تعليمية بغرض المذاكرة، مش بديل عن البروتوكول المعتمد في مكان شغلك.</div>
+</div>
+<script>
+"use strict";
+/* ================= البيانات ================= */
+const KEY = "mrcp_sim_acs_v1";
+const SRC = {
+  esc:{n:"ESC 2023 — ACS Guidelines", u:"https://doi.org/10.1093/eurheartj/ehad191"},
+  nice:{n:"NICE NG185 — Acute coronary syndromes (2020)", u:"https://www.nice.org.uk/guidance/ng185"},
+  cg95:{n:"NICE CG95 — Chest pain of recent onset", u:"https://www.nice.org.uk/guidance/cg95"},
+  bnf:{n:"BNF (NICE) — جرعات الأدوية", u:"https://bnf.nice.org.uk/"}
+};
+
+const CASE = {
+  who:"راجل ٥٨ سنة، مدخّن، عنده سكري نوع ٢، جه الطوارئ بألم في نص الصدر بدأ من ٤٠ دقيقة.",
+  story:"الألم ضاغط زي حجر على صدره، بينتشر للذراع الشمال وللفك، معاه عرق غزير وغثيان. مش بيزيد بالتنفس ولا بالضغط على الصدر.",
+  vitals:[
+    {k:"النبض",v:"٩٦ /د"},
+    {k:"الضغط",v:"١٤٨/٩٢"},
+    {k:"التنفس",v:"٢٠ /د"},
+    {k:"التشبع",v:"٩٦٪"},
+    {k:"الحرارة",v:"٣٦.٨°"},
+    {k:"الوعي",v:"كامل"}
+  ]
+};
+
+const STAGES = [
+  {
+    id:"hx", kind:"pick", count:3, title:"التاريخ المرضي",
+    q:"عندك ٤٠ دقيقة وعشر أسئلة ممكن تسألها. اختار ٣ بس.",
+    hint:"الطوارئ بتكافئ السؤال اللي بيغيّر قرارك، مش السؤال اللي بيملا الورقة.",
+    options:[
+      {id:"onset", label:"الألم بدأ إمتى، وبيطول قد إيه، وبييجي على فترات ولا مستمر؟", pts:2, tone:"good",
+       fb:"أهم سؤال. الألم المستمر أكتر من ٢٠ دقيقة بيحوّل الشك من ذبحة مستقرة لمتلازمة إكليلية حادة.",
+       src:"cg95"},
+      {id:"rad", label:"بينتشر فين؟", pts:2, tone:"good",
+       fb:"الانتشار للذراع أو الفك أو الظهر بيرفع احتمال الأصل القلبي بشكل كبير.",
+       src:"cg95"},
+      {id:"autonomic", label:"معاه عرق أو غثيان أو ضيق نفس؟", pts:2, tone:"good",
+       fb:"عرق بارد وغثيان مع ألم صدري = أعراض مصاحبة بتدعم التشخيص القلبي.",
+       src:"cg95"},
+      {id:"bleeding", label:"بتاخد أدوية سيولة، أو عندك قرحة أو نزيف قبل كده؟", pts:2, tone:"good",
+       fb:"لازم قبل مضادات الصفائح والهيبارين. نزيف حديث أو سيولة بيغيّر اختيار الدواء وجرعته.",
+       src:"esc"},
+      {id:"pde5", label:"بتاخد سيلدينافيل أو تادالافيل؟", pts:1, tone:"ok",
+       fb:"سؤال مهم لأن النيترات ممنوعة مع مثبطات PDE5 في الـ٢٤–٤٨ ساعة اللي فاتت. بس مش أول ٣ أسئلة في حالة زي دي.",
+       src:"esc"},
+      {id:"pleuritic", label:"الألم بيزيد بالتنفس العميق أو بالضغط على الصدر؟", pts:1, tone:"ok",
+       fb:"بيساعد تستبعد أسباب تانية (بلوريتك، جدار الصدر). مفيد، بس الألم هنا وصفه مش كده أصلاً.",
+       src:"cg95"},
+      {id:"family", label:"فيه حد في العيلة عنده سكر أو ضغط؟", pts:0, tone:"bad",
+       fb:"هو أصلاً عنده سكري معروف. السؤال ده مش هيغيّر قرار دلوقتي وبيضيّع وقت.",
+       src:"cg95"},
+      {id:"travel", label:"سافر مكان بعيد في الشهرين اللي فاتوا؟", pts:0, tone:"bad",
+       fb:"سؤال له معنى لو فيه شك في جلطة رئة، لكن مش من أول أسئلة ألم صدري نموذجي.",
+       src:"cg95"},
+      {id:"diet", label:"وصف لي أكلك في الأسبوع اللي فات.", pts:0, tone:"bad",
+       fb:"ده سؤال عيادة متابعة، مش طوارئ. في الطوارئ الوقت بيساوي عضلة قلب.",
+       src:"cg95"},
+      {id:"stress", label:"عندك مشاكل في الشغل أو ضغط نفسي؟", pts:0, tone:"bad",
+       fb:"مش بيغيّر قرار عاجل، وممكن يهوّد تركيزك عن الألم القلبي.",
+       src:"cg95"}
+    ],
+    reveal:"المريض رد: الألم مستمر من ٤٠ دقيقة، ضاغط، بينتشر للذراع الشمال والفك، معاه عرق وغثيان. مفيش سيولة ولا نزيف، ومش بياخد سيلدينافيل."
+  },
+  {
+    id:"exam", kind:"pick", count:2, title:"الفحص",
+    q:"اختار ٢ فحوصات تعملها دلوقتي.",
+    hint:"في ألم صدري عاجل، الفحص اللي بيكشف تشخيص بديل خطير أو علامة خطر هو اللي يستاهل.",
+    options:[
+      {id:"vitals", label:"علامات حيوية كاملة + ضغط الدم في الذراعين", pts:3, tone:"good",
+       fb:"الضغط في الذراعين بيكشف التسلخ الأبهري (فرق واضح)، والعلامات الحيوية بتحدد لو المريض مستقر أو بيدخل صدمة.",
+       src:"esc"},
+      {id:"cardiac", label:"أسمع القلب، وأشوف JVP والرئة (علامات فشل القلب)", pts:3, tone:"good",
+       fb:"لغط جديد أو احتقان رئوي بيغيّر تصنيف الخطورة وقرار العلاج. كمان JVP عالي مع ضغط واطي بيفتح باب احتشاء البطين الأيمن.",
+       src:"esc"},
+      {id:"palpate", label:"أضغط على جدار الصدر وأشوف لو الألم بيتزوّد", pts:1, tone:"ok",
+       fb:"لو الألم بيتزوّد بالضغط ده بيدعم أصل هيكلي، بس مش بيلغي الأسباب الخطيرة.",
+       src:"cg95"},
+      {id:"abdomen", label:"فحص بطن مفصّل", pts:0, tone:"bad",
+       fb:"مش أولوية في ألم صدري نموذجي. الفحص لازم يخدم القرار.",
+       src:"cg95"},
+      {id:"wait", label:"أستنى نتيجة التروبونين الأول قبل ما أفحص", pts:0, tone:"danger",
+       fb:"خطر. الفحص والـECG مش مستنيين تحاليل، والتأخير في STEMI بيكلّف عضلة.",
+       src:"esc"}
+    ],
+    reveal:"الفحص: واعي، النبض ٩٦ منتظم، الضغط ١٤٨/٩٢ في الذراعين، الرئة نضيفة، JVP طبيعي، أصوات القلب مسموعة من غير لغط جديد، مفيش تورم في الرجلين، النبضات متساوية في الطرفين، مفيش ألم بالضغط على جدار الصدر."
+  }
+];
+
+STAGES.push(
+  {
+    id:"ix", kind:"order", count:2, title:"الفحوصات",
+    q:"اختار أول فحصين، بالترتيب.",
+    hint:"الترتيب جزء من الإجابة. فيه فحص لازم يتعمل في أول ١٠ دقايق من أول تواصل طبي.",
+    options:[
+      {id:"ecg", label:"ECG ١٢ قطب", pts:[4,1], tone:"good",
+       fb:"الصح إنه أول حاجة: ESC بتطلب ECG في خلال ١٠ دقايق من أول تواصل طبي لكل مريض بشك متلازمة إكليلية. هو اللي بيفرّق بين STEMI وغير STEMI ويحدد قرار إعادة التروية.",
+       src:"esc"},
+      {id:"trop", label:"تروبونين حساس (hs-cTn)", pts:[3,2], tone:"good",
+       fb:"لازم، وبيمشي مع الـECG. NICE بتطلب ECG وتروبونين حساس عند الوصول. بس نتيجة التروبونين مش شرط لبدء علاج STEMI.",
+       src:"cg95"},
+      {id:"labs", label:"تحاليل: صورة دم، وظائف كلى، سكر", pts:[1,1], tone:"ok",
+       fb:"مطلوبة قبل الأدوية والقسطرة، بس مش هي اللي بتحدد التشخيص في الدقيقة الأولى.",
+       src:"nice"},
+      {id:"cxr", label:"أشعة صدر", pts:[1,1], tone:"ok",
+       fb:"مفيدة (حجم القلب، أسباب تانية، تقييم الرئة)، لكن مش الأولوية قبل الـECG.",
+       src:"nice"},
+      {id:"echo", label:"إيكو على السرير", pts:[1,1], tone:"ok",
+       fb:"بيساعد في الوظيفة والحركة الموضعية، بس مش بيأجل الـECG ولا إعادة التروية.",
+       src:"esc"},
+      {id:"ddimer", label:"D-dimer", pts:[0,0], tone:"bad",
+       fb:"مش مطلوب في صورة سريرية واضحة لمتلازمة إكليلية، ونتيجة إيجابية هتلبّس الحالة.",
+       src:"esc"},
+      {id:"cta", label:"CT أبهري فوري", pts:[0,0], tone:"danger",
+       fb:"خطر: بيأخر علاج القلب. التسلخ الأبهري بيتشك فيه من التاريخ والفحص (ألم ممزق، فرق ضغط، نبضات غير متساوية) قبل ما تطلب تصوير.",
+       src:"esc"}
+    ],
+    reveal:"الـECG اتسحب في أول ٥ دقايق، والتروبونين معاه. نتيجة التروبونين لسه ما جاتش — ومش محتاجها عشان تقرر دلوقتي."
+  },
+  {
+    id:"ecg", kind:"single", title:"اقرا الـECG", ecg:true,
+    q:"إيه اللي في رسم الـECG ده؟",
+    hint:"بص على المجموعات: II و III و aVF، وقارنهم بـ I و aVL.",
+    options:[
+      {id:"inferior", label:"ارتفاع ST في II و III و aVF، مع انخفاض متبادل في I و aVL → STEMI سفلي", pts:4, tone:"good",
+       fb:"مظبوط. ارتفاع ST في قطبين متجاورين أو أكتر = STEMI. التغييرات المتبادلة في I و aVL بتأكد إن الارتفاع حقيقي مش تصنّع.",
+       src:"esc"},
+      {id:"anterior", label:"ارتفاع ST في V1–V4 → STEMI أمامي", pts:0, tone:"bad",
+       fb:"الارتفاع هنا في الأقطاب السفلية مش الصدرية. لو كان أمامي كان هيبان في V1–V4.",
+       src:"esc"},
+      {id:"pericarditis", label:"انخفاض ST منتشر مع انخفاض PR → التهاب تامور", pts:0, tone:"bad",
+       fb:"التهاب التامور بيعمل انخفاض منتشر مش ارتفاع في مجموعة واحدة، وغالباً ألم بيزيد بالتنفس والرقود.",
+       src:"esc"},
+      {id:"normal", label:"الرسم طبيعي", pts:0, tone:"danger",
+       fb:"خطر. فيه ارتفاع ST واضح في II و III و aVF. تفويت STEMI = تفويت وقت عضلة القلب.",
+       src:"esc"}
+    ],
+    reveal:"الرسم: إيقاع جيبي، ارتفاع ST حوالي ٣ مم في II و III و aVF، وانخفاض متبادل في I و aVL."
+  },
+  {
+    id:"dx", kind:"single", title:"التشخيص",
+    q:"التشخيص النهائي إيه؟",
+    hint:"الألم + الـECG + العوامل الخطرة بيكفوا لتشخيص مؤكد من غير انتظار التروبونين.",
+    options:[
+      {id:"stemi", label:"احتشاء عضلة القلب بارتفاع ST (STEMI سفلي)", pts:4, tone:"good",
+       fb:"مظبوط. ألم إقفاري + ارتفاع ST في أقطاب متجاورة = STEMI، وده حالة طارئة لإعادة التروية فورًا.",
+       src:"esc"},
+      {id:"nstemi", label:"NSTEMI", pts:0, tone:"bad",
+       fb:"NSTEMI مالوش ارتفاع ST. المريض ده عنده ارتفاع واضح، فالتصنيف غلط.",
+       src:"esc"},
+      {id:"unstable", label:"ذبحة غير مستقرة", pts:0, tone:"bad",
+       fb:"الذبحة غير المستقرة بتتسمى كده لما مفيش ارتفاع ST ولا ارتفاع إنزيمات. هنا الـECG بيقول STEMI.",
+       src:"esc"},
+      {id:"dissection", label:"تسلخ أبهر", pts:0, tone:"bad",
+       fb:"احتمال لازم تفكر فيه، بس الألم مش ممزق، الضغط متساوي في الذراعين، والنبضات متساوية. وارتفاع ST في مجموعة واحدة بيتفسّر بالشريان المسدود مش بالتسلخ.",
+       src:"esc"},
+      {id:"msk", label:"ألم عضلي هيكلي", pts:0, tone:"danger",
+       fb:"خطر. الألم مش بيتزوّد بالضغط على الصدر، وفيه ارتفاع ST. ده مش ألم جدار صدر.",
+       src:"cg95"}
+    ],
+    reveal:"التشخيص: STEMI سفلي. الانسداد المتوقع في الشريان التاجي الأيمن (RCA)، وأحيانًا الشريان المحيطي (LCx) في الحالات السفلية الجانبية."
+  }
+);
+
+STAGES.push(
+  {
+    id:"m1", kind:"single", title:"أول دواء", group:"العلاج",
+    q:"أول حاجة تدّيها للمريض؟",
+    hint:"STEMI بيبدأ بحاجة واحدة رخيصة وسريعة جدًا، وقبل أي حاجة تانية.",
+    options:[
+      {id:"asa", label:"أسبرين ٣٠٠ مجم تتـمضغ أو تتذاب في مية", pts:4, tone:"good",
+       fb:"صح. NICE بتطلب جرعة تحميل واحدة ٣٠٠ مجم أسبرين بأسرع وقت في STEMI (ما لم يكن فيه حساسية واضحة)، وBNF بتحدد إنها تتـمضغ أو تتذاب. المضغ بيسرّع الامتصاص.",
+       src:"nice"},
+      {id:"gtn", label:"نيترو جلسرين تحت اللسان", pts:1, tone:"ok",
+       fb:"بيخفف الألم، وممكن يخفف الإقفار، بس مش إعادة تروية. ومهم: ESC بتحذر إن اختفاء الألم بعد النيترات مش وسيلة تشخيص، وممنوع في انخفاض الضغط أو احتشاء البطين الأيمن أو استخدام مثبطات PDE5 في الـ٢٤–٤٨ ساعة الأخيرة.",
+       src:"esc"},
+      {id:"morphine", label:"مورفين وريدي", pts:1, tone:"ok",
+       fb:"ESC بتقول يُنظر في المورفين الوريدي (٥–١٠ مجم) للألم الشديد. بس ممكن يبطّأ امتصاص مضادات الصفائح اللي بتتاخد بالفم، فمش هو الأولوية قبل الأسبرين.",
+       src:"esc"},
+      {id:"trop", label:"مش هدّي حاجة غير لما تيجي نتيجة التروبونين", pts:0, tone:"danger",
+       fb:"خطر. في STEMI العلاج بيتحدد من الألم والـECG. ESC صريحة إن بدء التذويب ميتأخرش عشان نتيجة إنزيمات القلب.",
+       src:"esc"}
+    ],
+    reveal:"أعطيت أسبرين ٣٠٠ مجم مضغ + بدأت المراقبة بالـECG. المريض لسه بيشتكي من نفس الألم."
+  },
+  {
+    id:"m2", kind:"single", title:"إعادة التروية",
+    q:"استراتيجية إعادة التروية؟ المستشفى فيه معمل قسطرة شغال ٢٤ ساعة، والمريض جوه أول ١٢ ساعة من بداية الأعراض.",
+    hint:"القرار بيتحدد بحاجة واحدة: هتقدر توصل قسطرة أولية في قد إيه؟",
+    options:[
+      {id:"ppci", label:"قسطرة أولية (primary PCI) فورًا", pts:4, tone:"good",
+       fb:"صح. NICE بتفضل القسطرة الأولية لو المريض جوه ١٢ ساعة والقسطرة ممكنة في خلال ١٢٠ دقيقة من الوقت اللي كان ممكن فيه التذويب، وESC بتحدد الهدف بـ١٢٠ دقيقة من أول تواصل طبي.",
+       src:"nice"},
+      {id:"lysis", label:"تذويب فوري بالمذيب الفبريني", pts:1, tone:"ok",
+       fb:"مقبول بس في حالة واحدة: لو القسطرة مش ممكنة في خلال ١٢٠ دقيقة. ساعتها ESC بتقول الهدف بدء التذويب في خلال ١٠ دقايق من تشخيص STEMI، وما تستناش التحاليل.",
+       src:"esc"},
+      {id:"late", label:"قسطرة بكرة الصبح بعد ما يستقر", pts:0, tone:"danger",
+       fb:"خطر. في STEMI إعادة التروية عاجلة. التأخير = عضلة قلب بتضيع.",
+       src:"nice"},
+      {id:"medical", label:"علاج دوائي ومتابعة في القسم الداخلي", pts:0, tone:"danger",
+       fb:"خطر. العلاج الدوائي لوحده مش إعادة تروية، والمريض ده مرشح واضح للقسطرة.",
+       src:"nice"}
+    ],
+    reveal:"اتصلت بمعمل القسطرة وجهّزوا الغرفة. قبل التحرك، الممرض نادى عليك."
+  },
+  {
+    id:"m3", kind:"single", title:"تدهور مفاجئ", group:"العلاج",
+    q:"بقى الضغط ٩٢/٥٨، النبض ١٠٠، الـJVP عالي، الرئة نضيفة، وسمعت لغط انقباضي جديد على الحدود السفلى. تعمل إيه؟",
+    hint:"ضغط واطي + JVP عالي + رئة نضيفة = مش فشل قلب أيسر. فكر في البطين الأيمن.",
+    options:[
+      {id:"rv", label:"أشك في احتشاء البطين الأيمن: ممنوع نيترات، سوائل بحرص، وكمّل للقسطرة", pts:4, tone:"good",
+       fb:"صح. ESC بتقول النيترات ممنوعة في احتشاء البطين الأيمن (كمان في انخفاض الضغط). العلاج هنا سوائل بحرص مع إعادة التروية العاجلة.",
+       src:"esc"},
+      {id:"gtn2", label:"نيترو جلسرين تحت اللسان", pts:0, tone:"danger",
+       fb:"خطر. النيترات بتقلل الحمولة القبلية، وفي احتشاء البطين الأيمن ده بينزّل الضغط أكتر. ESC بتمنعها صريح في الحالة دي.",
+       src:"esc"},
+      {id:"furo", label:"مدر بولي وريدي", pts:0, tone:"danger",
+       fb:"خطر. الرئة نضيفة ومفيش احتقان، والمدر هيقلل الحمولة أكتر وينزّل الضغط. JVP العالي هنا سببه البطين الأيمن مش فشل أيسر.",
+       src:"esc"},
+      {id:"bb", label:"بيتا بلوكر وريدي فورًا", pts:0, tone:"danger",
+       fb:"خطر. في ضغط واطي وعلامات فشل قلب، البيتا بلوكر الوريدي بيزوّد الخطر. ESC بتحذر منه في الحالات دي.",
+       src:"esc"}
+    ],
+    reveal:"المريض استقر شوية بالسوائل، وفضل على الاستعداد للقسطرة."
+  },
+  {
+    id:"m4", kind:"single", title:"الأكسجين", group:"العلاج",
+    q:"التشبع ٩٦٪ على هواء الغرفة. تديله أكسجين؟",
+    hint:"الأكسجين دوا، وليه مؤشرات.",
+    options:[
+      {id:"no", label:"لأ. الأكسجين بس لو التشبع أقل من ٩٠٪", pts:3, tone:"good",
+       fb:"صح. ESC بتوصي بالأكسجين في نقص التأكسج (تشبع أقل من ٩٠٪)، وبتقول إن الأكسجين لمريض مش ناقص تأكسجه مش مرتبط بفايدة ومش موصى بيه.",
+       src:"esc"},
+      {id:"yes", label:"أيوة، أكسجين روتيني بكمامة عالية التركيز", pts:0, tone:"danger",
+       fb:"مش صح. ESC مش بتوصي بأكسجين روتيني لمريض التشبع بتاعه أعلى من ٩٠٪.",
+       src:"esc"},
+      {id:"low", label:"كانيولا أكسجين ٢–٤ لتر احتياطي", pts:0, tone:"bad",
+       fb:"برضه أكسجين بدون مؤشر. المؤشر هو نقص التأكسج مش مجرد وجود ألم صدري.",
+       src:"esc"}
+    ],
+    reveal:"المريض على هواء الغرفة، والتشبع مستقر ٩٦٪."
+  },
+  {
+    id:"m5", kind:"single", title:"مضاد الصفائح الثاني", group:"العلاج",
+    q:"مع الأسبرين، إيه مضاد الصفائح التاني اللي تدّيه قبل القسطرة؟",
+    hint:"الـSTEMI بيتعالج بمضادين، والقرار بيتأثر بخطر النزيف.",
+    options:[
+      {id:"tica", label:"تيكاجريلور جرعة تحميل ١٨٠ مجم", pts:3, tone:"good",
+       fb:"صح. ESC بتحدد للتيكاجريلور جرعة تحميل ١٨٠ مجم بالفم بعدها ٩٠ مجم مرتين يوميًا، وBNF نفس الجرعة. NICE بتفضل براسوجريل في القسطرة الأولية، والتيكاجريلور أو كلوبيدوجريل بدائل (وكلوبيدوجريل لو المريض على مضاد تخثر بالفم).",
+       src:"esc"},
+      {id:"clopi", label:"كلوبيدوجريل (بديل لو التيكاجريلور مش متاح أو خطر النزيف عالي)", pts:1, tone:"ok",
+       fb:"بديل مقبول. NICE بتختاره لو المريض بياخد مضاد تخثر بالفم أو خطر النزيف عالي؛ ESC بتحطه في جدول الأدوية كبديل.",
+       src:"nice"},
+      {id:"none", label:"الأسبرين لوحده كفاية", pts:0, tone:"bad",
+       fb:"مش كفاية في STEMI. العلاج المزدوج بمضادات الصفائح هو الأساس مع إعادة التروية.",
+       src:"nice"},
+      {id:"warf", label:"وارفارين", pts:0, tone:"danger",
+       fb:"خطر. الوارفارين مش مضاد صفائح، ومش مكانه هنا. المريض مش عليه سيولة ولا مؤشر لمضاد تخثر طويل المدى من النوع ده.",
+       src:"esc"}
+    ],
+    reveal:"اتعطى تيكاجريلور ١٨٠ مجم، واتنقل لمعمل القسطرة."
+  }
+);
+
+/* ================= الحالة ================= */
+const AR = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const TOTAL = STAGES.length;
+
+function blank(){ return {v:1, i:0, picks:{}, done:false, best:0, theme:"light"}; }
+let S = blank();
+try{
+  const raw = localStorage.getItem(KEY);
+  if(raw){ const d = JSON.parse(raw); if(d && d.v === 1){ S = Object.assign(blank(), d); } }
+}catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+function needed(st){ return st.kind === "single" ? 1 : st.count; }
+function picksOf(st){ return S.picks[st.id] || []; }
+function optById(st, id){ return st.options.find(o => o.id === id); }
+function ptsOf(o, pos){ return Array.isArray(o.pts) ? (o.pts[pos] ?? 0) : o.pts; }
+
+function stageScore(st, picks){
+  if(!picks || !picks.length) return 0;
+  let s = 0;
+  picks.forEach((id, pos) => { const o = optById(st, id); if(o) s += ptsOf(o, pos); });
+  return s;
+}
+function stageMax(st){
+  const n = needed(st), opts = st.options;
+  let best = 0;
+  const used = new Set();
+  (function walk(pos, sum){
+    if(pos === n){ if(sum > best) best = sum; return; }
+    for(const o of opts){
+      if(used.has(o.id)) continue;
+      used.add(o.id); walk(pos + 1, sum + ptsOf(o, pos)); used.delete(o.id);
+    }
+  })(0, 0);
+  return best;
+}
+const MAXES = STAGES.map(stageMax);
+const MAXTOTAL = MAXES.reduce((a, b) => a + b, 0);
+function totalScore(){ return STAGES.reduce((a, st) => a + stageScore(st, picksOf(st)), 0); }
+
+/* ================= رسم ECG تخطيطي ================= */
+function ecgPath(elev, dir){
+  const base = 38, pts = [];
+  [10, 110, 210].forEach(x0 => {
+    pts.push([x0, base]);
+    [[5,2],[10,4],[16,2],[22,0]].forEach(([dx, dy]) => pts.push([x0+dx, base-dy]));
+    pts.push([x0+27, base], [x0+30, base+6*dir], [x0+34, base-28*dir], [x0+38, base+10*dir], [x0+42, base]);
+    pts.push([x0+46, base-elev], [x0+62, base-elev]);
+    pts.push([x0+70, base-elev-9], [x0+78, base-elev-2], [x0+86, base]);
+  });
+  return "M" + pts.map(p => p[0] + " " + p[1]).join(" L ");
+}
+function ecgBlock(){
+  const leads = [["II",10],["III",14],["aVF",10],["I",-6],["aVL",-6]];
+  let h = '<div class="card" style="padding:10px"><div class="row between" style="margin-bottom:6px"><b class="small">ECG — خمسة أقطاب مختارة</b><span class="tiny muted">ورق ٢٥ مم/ث</span></div>';
+  h += '<div style="background:#fff5f5;border:1px solid var(--line);border-radius:12px;padding:6px 8px">';
+  leads.forEach(([name, elev]) => {
+    h += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px">'
+      +  '<b style="width:30px;font-size:12px;color:#7a2e2e">' + name + '</b>'
+      +  '<svg viewBox="0 0 290 72" preserveAspectRatio="none" style="flex:1;height:54px">'
+      +  '<g stroke="#f3c6c6" stroke-width="0.5">'
+      +  Array.from({length:10},(_,k)=>'<line x1="'+(k*32)+'" y1="0" x2="'+(k*32)+'" y2="72"/>').join("")
+      +  Array.from({length:5},(_,k)=>'<line x1="0" y1="'+(k*18)+'" x2="290" y2="'+(k*18)+'"/>').join("")
+      +  '</g>'
+      +  '<line x1="0" y1="38" x2="290" y2="38" stroke="#d9a3a3" stroke-width="0.7" stroke-dasharray="3 3"/>'
+      +  '<path d="' + ecgPath(elev, -1) + '" fill="none" stroke="#b91c1c" stroke-width="1.7" stroke-linejoin="round"/>'
+      +  '</svg></div>';
+  });
+  h += '</div><div class="tiny muted" style="margin-top:6px">الخط المتقطع = خط الأساس. الرسم تخطيطي مبسّط للتدريب، مش تخطيط حقيقي.</div></div>';
+  return h;
+}
+
+/* ================= العرض ================= */
+const $ = q => document.querySelector(q);
+function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function srcTag(key){ const s = SRC[key]; return s ? '<span class="src">المصدر: ' + esc(s.n) + '</span>' : ''; }
+
+function applyTheme(){ document.documentElement.setAttribute("data-theme", S.theme === "dark" ? "dark" : "light"); }
+
+function renderSteps(){
+  let h = "";
+  for(let k = 0; k < TOTAL; k++){
+    h += '<i class="' + (k < S.i ? "past" : k === S.i ? "on" : "") + '"></i>';
+  }
+  $("#steps").innerHTML = h;
+  $("#sub").textContent = "طب باطنة · حالة STEMI · مرحلة " + AR(Math.min(S.i + 1, TOTAL)) + " من " + AR(TOTAL);
+}
+
+function renderCase(){
+  let h = '<div class="card"><div class="row between"><b class="small">الحالة</b><span class="pill">STEMI</span></div>';
+  h += '<div class="small" style="margin-top:6px">' + esc(CASE.who) + "</div>";
+  h += '<div class="small muted" style="margin-top:4px">' + esc(CASE.story) + "</div>";
+  h += '<div class="vitals">';
+  CASE.vitals.forEach(v => { h += '<div class="vit"><b>' + esc(v.v) + '</b><span>' + esc(v.k) + "</span></div>"; });
+  h += "</div></div>";
+  return h;
+}
+
+function renderStage(){
+  const st = STAGES[S.i], picks = picksOf(st), need = needed(st);
+  let h = "";
+  if(S.i === 0) h += renderCase();
+  h += '<div class="card">';
+  h += '<div class="row between" style="margin-bottom:6px"><span class="pill">' + esc(st.group || st.title) + '</span><span class="tiny muted">اختار ' + AR(need) + " · مختار " + AR(picks.length) + "</span></div>";
+  h += '<div class="q">' + esc(st.q) + "</div>";
+  h += '<div class="hint">' + esc(st.hint) + "</div>";
+  if(st.ecg) h += ecgBlock();
+  st.options.forEach((o, idx) => {
+    const on = picks.indexOf(o.id) >= 0;
+    const locked = st.kind === "single" && picks.length > 0;
+    let cls = "opt";
+    if(on) cls += " sel " + (o.tone || "good");
+    if(locked && !on) cls += " muted";
+    const pos = picks.indexOf(o.id);
+    const num = st.kind === "order" && on ? AR(pos + 1) : (st.kind === "order" ? "·" : (on ? "✓" : "·"));
+    h += '<button class="' + cls + '" data-act="pick" data-id="' + o.id + '"' + (locked && !on ? " disabled" : "") + '>'
+      + '<span class="n">' + num + "</span>" + esc(o.label)
+      + (o.tone === "danger" && on ? '<span class="flag">خطر</span>' : "")
+      + "</button>";
+    if(on){
+      h += '<div class="fb ' + (o.tone || "good") + '">' + esc(o.fb) + srcTag(o.src) + "</div>";
+    }
+  });
+  const ready = picks.length === need;
+  h += '<button class="btn" id="next" data-act="next"' + (ready ? "" : " disabled") + ">"
+    + (S.i === TOTAL - 1 ? "شوف النتيجة" : "التالي") + "</button>";
+  h += "</div>";
+  $("#view").innerHTML = h;
+  renderSteps();
+}
+
+function renderResult(){
+  const sc = totalScore(), pct = Math.round(sc / MAXTOTAL * 100);
+  if(pct > S.best){ S.best = pct; save(); }
+  let msg = pct >= 90 ? "قرارات سليمة على طول الحالة. جاهز لحالة أصعب."
+    : pct >= 70 ? "أساس كويس. راجع النقط اللي خسرت فيها وارجع للحالة تاني."
+    : pct >= 50 ? "نص الطريق. الأخطاء هنا في الأساس قرارات تأخير أو موانع أدوية."
+    : "راجع الحالة تاني — الأخطاء الأساسية كانت في الأولويات والموانع.";
+  let h = '<div class="card"><div class="row between"><b class="small">النتيجة</b><span class="pill">أفضل نتيجة: ' + AR(S.best) + "٪</span></div>";
+  h += '<div class="row" style="gap:14px;margin:8px 0 2px"><div class="scorebig" dir="ltr">' + AR(pct) + "٪</div>"
+    +  '<div class="small muted">' + AR(sc) + " من " + AR(MAXTOTAL) + " نقطة</div></div>";
+  h += '<div class="bar"><i style="width:' + pct + '%"></i></div>';
+  h += '<div class="small" style="margin-top:8px">' + esc(msg) + "</div></div>";
+
+  h += '<div class="card"><b class="small">التفصيل</b>';
+  STAGES.forEach((st, k) => {
+    const s = stageScore(st, picksOf(st));
+    h += '<div class="brk"><span>' + AR(k + 1) + ". " + esc(st.title) + '</span><span class="pct">' + AR(s) + " / " + AR(MAXES[k]) + "</span></div>";
+  });
+  h += "</div>";
+
+  h += '<div class="card"><b class="small">أهم ٥ حاجات تخرج بيها</b><ul class="recap">'
+    + "<li>ECG في خلال ١٠ دقايق من أول تواصل طبي، والتروبونين مش شرط لبدء علاج STEMI.</li>"
+    + "<li>أسبرين ٣٠٠ مجم تتـمضغ + تيكاجريلور ١٨٠ مجم تحميل.</li>"
+    + "<li>قسطرة أولية لو ممكنة في ١٢٠ دقيقة، وإلا تذويب في خلال ١٠ دقايق من التشخيص.</li>"
+    + "<li>أكسجين بس لو التشبع أقل من ٩٠٪.</li>"
+    + "<li>النيترات ممنوعة في احتشاء البطين الأيمن وانخفاض الضغط ومثبطات PDE5.</li></ul></div>";
+
+  h += '<div class="card"><button class="btn" data-act="again">أعد الحالة من الأول</button>'
+    +  '<a class="btn ghost" href="index.html">رجوع لمنصة المذاكرة</a></div>';
+  h += srcList();
+  $("#view").innerHTML = h;
+  renderSteps();
+}
+
+function srcList(){
+  let h = '<details class="srcs"><summary>المصادر اللي اتبنت عليها الحالة</summary><div class="in"><ul>';
+  Object.values(SRC).forEach(s => { h += '<li><a href="' + s.u + '" target="_blank" rel="noopener">' + esc(s.n) + "</a></li>"; });
+  h += "</ul><div class=\"tiny muted\">كل جرعة أو رقم في الحالة جاي من المصادر دي. اللي مش متأكد منه اتشال بدل ما يتخمّن.</div></div></details>";
+  return h;
+}
+
+/* ================= الأحداث ================= */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]");
+  if(!b) return;
+  const act = b.dataset.act;
+  const st = STAGES[S.i];
+
+  if(act === "pick"){
+    const id = b.dataset.id, picks = picksOf(st).slice(), need = needed(st);
+    const at = picks.indexOf(id);
+    if(at >= 0){ if(st.kind !== "single"){ picks.splice(at, 1); } }
+    else {
+      if(st.kind === "single") picks.length = 0;
+      if(picks.length < need) picks.push(id);
+    }
+    S.picks[st.id] = picks;
+    save(); renderStage(); return;
+  }
+  if(act === "next"){
+    if(picksOf(st).length < needed(st)) return;
+    if(S.i < TOTAL - 1){ S.i++; save(); renderStage(); }
+    else { S.done = true; save(); renderResult(); }
+    window.scrollTo({top:0, behavior:"smooth"}); return;
+  }
+  if(act === "again"){
+    const best = S.best;
+    S = blank(); S.best = best; save(); renderStage();
+    window.scrollTo({top:0, behavior:"smooth"}); return;
+  }
+});
+
+$("#themeBtn").addEventListener("click", () => {
+  S.theme = S.theme === "dark" ? "light" : "dark"; save(); applyTheme();
+});
+
+/* ================= التشغيل ================= */
+applyTheme();
+if(S.done) renderResult(); else renderStage();
+
+</script>
+</body>
+</html>
